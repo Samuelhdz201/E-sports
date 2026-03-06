@@ -4,49 +4,53 @@ if (!token) {
   window.location.href = "login.html";
 }
 
-const torneos = [
-  {
-    nombre: "Valorant Pro League",
-    estado: "🟢 Activo",
-    premio: "$5,000 MXM",
-    fecha: "Inscripciones abiertas hasta el 10 de marzo"
-  },
-  
-  {
-    nombre: "League of Legends Open",
-    estado: "🟢 Activo",
-    premio: "$3,000 MXM",
-    fecha: "Inscripciones abiertas hasta el 15 de marzo"
-  },
-  {
-    nombre: "Warzone Cup",
-    estado: "🟡 Próximamente",
-    premio: "$2,000 MXM",
-    fecha: "Inicia el 1 de abril"
-  },
-  {
-    nombre: "CS2 Masters",
-    estado: "🟢 Activo",
-    premio: "$8,000 MXM",
-    fecha: "Inscripciones abiertas hasta el 20 de marzo"
-  },
-  {
-    nombre: "Fortnite Arena",
-    estado: "🟡 Próximamente",
-    premio: "$1,500 MXM",
-    fecha: "Inicia el 15 de abril"
-  }
-];
-
 const container = document.getElementById("torneosContainer");
 
-torneos.forEach(t => {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <h3>${t.nombre}</h3>
-    <p>${t.estado} &nbsp;|&nbsp; Premio: <strong>${t.premio}</strong></p>
-    <p style="margin-top:8px;font-size:13px;opacity:0.7">${t.fecha}</p>
-  `;
-  container.appendChild(card);
-});
+// Función para obtener el estado del torneo
+function getEstado(torneo) {
+  if (torneo.status === 'running') return '🟢 Activo';
+  if (torneo.status === 'not_started') return '🟡 Próximamente';
+  return '🔴 Finalizado';
+}
+
+// Función para formatear fecha
+function formatFecha(fecha) {
+  if (!fecha) return 'Fecha por confirmar';
+  return new Date(fecha).toLocaleDateString('es-MX', {
+    day: 'numeric', month: 'long', year: 'numeric'
+  });
+}
+
+// Cargar torneos desde tu API
+async function cargarTorneos() {
+  try {
+    container.innerHTML = '<p style="color:white">Cargando torneos...</p>';
+
+    const res = await fetch('http://localhost:3000/api/torneos');
+    const torneos = await res.json();
+
+    container.innerHTML = '';
+
+    torneos.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h3>${t.name}</h3>
+        <p>${getEstado(t)} &nbsp;|&nbsp; <strong>${t.league?.name || 'Liga Esports'}</strong></p>
+        <p style="margin-top:8px;font-size:13px;opacity:0.7">
+          Inicio: ${formatFecha(t.begin_at)}
+        </p>
+        <p style="font-size:13px;opacity:0.7">
+          Partidas: ${t.matches?.length || 0}
+        </p>
+      `;
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    container.innerHTML = '<p style="color:red">Error al cargar torneos. Verifica que el servidor esté corriendo.</p>';
+    console.error(error);
+  }
+}
+
+cargarTorneos();
