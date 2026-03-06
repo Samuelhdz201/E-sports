@@ -23,7 +23,7 @@ export const register = async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const maskedCURP = maskCURP(curp); // ✅ Enmascarar antes de guardar
+    const maskedCURP = maskCURP(curp); 
 
     const result = await pool.query(
       `INSERT INTO users (full_name, username, email, password, curp, birth_date, is_adult)
