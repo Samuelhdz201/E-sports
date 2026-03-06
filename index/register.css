@@ -1,0 +1,174 @@
+/* register.css - RSH Glitch */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    min-height: 100vh;
+}
+
+.hero {
+    min-height: 100vh;
+    background-image: url("Gemini_Generated_Image_2p3kej2p3kej2p3k.jpg.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.overlay {
+    position: relative;
+    z-index: 2;
+     background: radial-gradient(circle, rgba(0, 0, 0, .0) 0%, rgba(0, 0, 0, .0) 100%);
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    border: 2px solid #ff4500;
+    box-shadow: 0 0 40px rgba(255, 69, 0, 0.3);
+}
+
+.back-btn {
+    display: inline-block;
+    color: #ff4500;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 69, 0, 0.1);
+    transform: translateX(-5px);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, #ff4500, #ff6a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(20, 20, 20, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.register-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.register-form input:focus {
+    outline: none;
+    border-color: #ff4500;
+    background-color: rgba(10, 10, 10, 0.9);
+    box-shadow: 0 0 15px rgba(255, 69, 0, 0.2);
+}
+
+.btn {
+    width: 100%;
+    background-color: #ff4500;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background-color: #ff6a00;
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    min-height: 20px;
+    font-weight: 500;
+}
+
+.login-link {
+    margin-top: 25px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #ff4500;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #ff6a00;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .overlay {
+        padding: 30px 20px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        font-size: 16px;
+    }
+}

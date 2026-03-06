@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - RSH Glitch</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+<section class="hero">
+  <div class="overlay">
+    <a href="index.html" class="back-btn">← REGRESAR AL NEXO</a>
+    <h2>Registro</h2>
+    <form id="registerForm" class="register-form">
+      <input type="text" id="full_name" placeholder="Nombre completo" required>
+      <input type="text" id="username" placeholder="Nombre de usuario" required>
+      <input type="email" id="email" placeholder="Correo electrónico" required>
+      <input type="password" id="password" placeholder="Contraseña (mín. 6 caracteres)" required>
+      <input type="text" id="curp" placeholder="CURP" maxlength="18" style="text-transform:uppercase" required>
+      <button type="submit" class="btn">Registrarse</button>
+    </form>
+    <p id="message"></p>
+    <p class="login-link">¿Ya tienes cuenta? <a href="login.html">Inicia Sesión</a></p>
+  </div>
+</section>
+<script src="register.js"></script>
+</body>
+</html>

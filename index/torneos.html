@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Torneos | RSH Glitch</title>
+  <link rel="stylesheet" href="torneos.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">RSH GLITCH</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="torneos.html">Torneos</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="contacto.html">Contacto</a>
+    <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+  </nav>
+</header>
+
+<section class="section">
+  <h2>Torneos Activos</h2>
+  <div class="cards" id="torneosContainer"></div>
+</section>
+
+<script>
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+  }
+</script>
+<script src="torneos.js"></script>
+</body>
+</html>
