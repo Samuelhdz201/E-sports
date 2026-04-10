@@ -47,12 +47,8 @@ form.addEventListener("submit", async function (e) {
       return;
     }
 
-    message.textContent = "✅ Registro exitoso. Redirigiendo al login...";
-    message.style.color = "lightgreen";
-
-    setTimeout(() => {
-      window.location.href = "login.html";
-    }, 1200);
+   message.textContent = "✅ Registro exitoso. Revisa tu correo para verificar tu cuenta antes de iniciar sesión.";
+  message.style.color = "lightgreen";
 
   } catch (err) {
     message.textContent = "❌ No se pudo conectar al servidor. ¿Está corriendo el backend?";

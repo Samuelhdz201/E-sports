@@ -175,4 +175,22 @@ nav a:hover {
     .cards {
         grid-template-columns: 1fr;
     }
+
+    
+    
+}
+
+.cat-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #ff6600;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.cat-btn:hover, .cat-btn.active {
+  background: #ff6600;
+  color: white;
 }

@@ -20,6 +20,23 @@
 
 <section class="section">
   <h2>Noticias de E-Sports</h2>
+
+  <div style="margin-bottom:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <input 
+      type="text" 
+      id="buscador" 
+      placeholder="Buscar noticias..." 
+      oninput="filtrarNoticias()"
+      style="padding:10px 16px; border-radius:8px; border:1px solid #ff6600; background:#1a1a1a; color:white; font-size:14px; width:250px;">
+    
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button onclick="cambiarCategoria('esports')" class="cat-btn active" id="cat-esports">🎮 Esports</button>
+      <button onclick="cambiarCategoria('valorant OR league of legends OR CS2')" class="cat-btn" id="cat-juegos">🕹️ Juegos</button>
+      <button onclick="cambiarCategoria('torneo gaming competitivo')" class="cat-btn" id="cat-torneos">🏆 Torneos</button>
+      <button onclick="cambiarCategoria('PC gaming hardware computadora')" class="cat-btn" id="cat-pc">💻 Hardware</button>
+    </div>
+  </div>
+
   <div class="cards" id="noticiasContainer"></div>
 </section>
 
